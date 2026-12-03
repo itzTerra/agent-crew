@@ -151,7 +151,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--once", action="store_true", help="run a single tick")
     run.add_argument(
         "--pane", metavar="PANE",
-        help="herdr pane this run runs in; the lead closes it after the run",
+        help="Herdr terminal (t5) this run runs in; the lead closes it after the run",
     )  # fmt: skip
     run.add_argument("--root", type=Path, default=Path.cwd(), help="project root (default: .)")
     run.set_defaults(handler=_cmd_run)

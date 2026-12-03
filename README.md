@@ -46,7 +46,7 @@ the agents do the rest. The full design: [`docs/workflow.md`](docs/workflow.md).
 
 Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), the
 [GitHub CLI](https://cli.github.com/) (`gh auth login` done), and Claude Code; for automated runs,
-also [herdr](https://herdr.dev).
+also the [Herdr app](https://herdr.dev) (`herdr-app` and `hc` on PATH).
 
 ```sh
 git clone https://github.com/itzTerra/agent-crew <path-to-agent-crew>
@@ -152,7 +152,7 @@ permissions:
 | `crew agent ROLE [PROMPT] [--model M] [--auto] [--check]` | Start an agent session under the agents' login (see below) |
 | `crew usage` | The latest weekly and 5-hour usage reading and its age |
 | `crew budget [--week N \| --reset]` | The budget cap in force; raise it for this week, or go back to the default |
-| `crew run --until WHEN [--cap N] [--dry-run] [--once]` | Keep agents busy in herdr until an end time (see *Automated runs*) |
+| `crew run --until WHEN [--cap N] [--dry-run] [--once]` | Keep agents busy in Herdr until an end time (see *Automated runs*) |
 
 Every command takes `--root PATH` (default: the current directory). Exit codes: 0 success,
 1 findings, 2 error (one line on stderr: `crew: error: <message>`). Findings print as
@@ -185,7 +185,7 @@ HTTPS, and any other SSH transport is refused, so your SSH key is never used. A 
 `GH_HOST` values, are never passed to the session.
 
 To let the crew work without you, see *Automated runs* below. By hand, you start the agents
-yourself, for example in herdr panes, one per agent.
+yourself, for example in Herdr tabs, one per agent.
 
 **Your session**, with the lead:
 
@@ -211,14 +211,14 @@ designer and implementer); pass `--model sonnet` (`crew agent reviewer --model s
 
 ## Automated runs
 
-`crew run` keeps up to `max_agents` agents busy in [herdr](https://herdr.dev) until an end time.
+`crew run` keeps up to `max_agents` agents busy in the [Herdr app](https://herdr.dev) until an end time.
 Nothing runs unless you start it; the lead's `crew:run` skill walks you through it.
 While it runs, the lead reports each item that newly waits on you, and the run's end (`crew watch`).
 
 ```sh
 crew budget                                   # the cap and the latest usage reading
 crew run --until 07:00 --dry-run --once       # what the first tick would do; changes nothing
-crew run --until "Mon 07:00"                  # the run, in its own herdr tab
+crew run --until "Mon 07:00"                  # the run, in its own Herdr tab
 ```
 
 `--until` takes `07:00` (the next 07:00), `Mon 07:00` (the next Monday at 07:00) or an ISO 8601
@@ -239,7 +239,7 @@ Every tick (`poll_seconds`) the run reads GitHub and then:
   units depend on) to keep `refine_ahead` ready units that can start (a unit held only by the
   owned paths of work that waits on the owner doesn't count; each rough unit left unrefined
   gets a `waiting:` line);
-- each agent runs `crew agent <role> --auto` in its own herdr tab, in Claude Code's auto mode
+- each agent runs `crew agent <role> --auto` in its own Herdr tab, in Claude Code's auto mode
   and without the `AskUserQuestion` tool (nobody answers its dialog; questions go on the issue),
   in a worktree under `.crew/worktrees/`. Claude Code asks to trust every new git root, and each
   worktree is one, so the run marks the worktree it just made as trusted in Claude Code's config

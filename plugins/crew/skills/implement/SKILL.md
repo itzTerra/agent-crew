@@ -15,8 +15,8 @@ PR that also carries `crew:design`, raised with `crew labels ask P decision` onc
 2. Check that it still meets the definition of ready: `crew check-issue --number N`. If not, or
    if a dependency is still open, stop and comment why.
 3. Fetch first (`git fetch origin`), so the branch starts from the latest `main`. Then create a
-   worktree on branch `unit/<N>-<slug>`: `herdr worktree create` when running in herdr,
-   otherwise `git worktree add ../<repo>-unit-<N> -b unit/<N>-<slug> origin/main`.
+   worktree on branch `unit/<N>-<slug>`:
+   `git worktree add ../<repo>-unit-<N> -b unit/<N>-<slug> origin/main`.
    If the session starts in a worktree already on `unit/<N>-…` (a run made it), work there and
    skip creating one.
 4. Set `crew:in-progress`: `crew labels set-state N in-progress`.

@@ -18,16 +18,16 @@ or the weekly budget cap, whichever comes first.
    waits. If it says nothing would start, say why (the `waiting:` lines) before going on.
 4. **Pending end.** Run `crew watch --status`. If it says `ended`, a finished run was never
    reported: run `crew watch` and do step 8 for it before going on.
-5. **Start**, only with the owner's go-ahead in this session. In herdr, open a tab for it and
-   start the run there:
+5. **Start**, only with the owner's go-ahead in this session. In the Herdr app (`hc` works:
+   `$HC_TERMINAL_ID` is set), open a tab for it and start the run there:
 
    ```sh
-   herdr tab create --label "crew run" --no-focus
-   herdr pane run <pane-id> "crew run --until <when> --pane <pane-id>"
+   herdr-app do tab.new --name "crew run" --folder <project root> --focus false
+   hc send <terminal> "crew run --until <when> --pane <terminal>"
    ```
 
-   Use the pane id the first command prints. Outside herdr, ask the owner to start
-   `crew run --until <when>` in a terminal of their own.
+   Use the `terminal` address (`t7`) the first command prints. Outside Herdr, ask the owner to
+   start `crew run --until <when>` in a terminal of their own.
 6. **Watch.** Right after starting, start `crew watch` with the Monitor tool and `timeout_ms`
    1800000, so each line it prints reaches you while you and the owner keep talking. When the
    Monitor expires (you get a notice), re-arm with plain `crew watch`: it resumes where the last
@@ -42,7 +42,7 @@ or the weekly budget cap, whichever comes first.
      the owner to read it;
    - if `crew watch` exited 1 (`nothing to watch`) right after the start, the run didn't start:
      leave the pane open and tell the owner what it says and to look at the run tab;
-   - otherwise close the pane with `herdr pane close <pane>`, using only the `run pane:` line;
+   - otherwise close the run's terminal with `hc kill <pane>`, using only the `run pane:` line;
      with no such line, there is nothing to close;
    - then use the `crew:inbox` skill.
 
